@@ -222,11 +222,24 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  /* clip (not hidden) stops decorative blobs causing horizontal scroll on
+     mobile without creating a scroll container that breaks sticky/fixed */
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+/* Mobile: Safari auto-zooms on focus when input text is < 16px - force 16px */
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
 }
 
 /* ============================

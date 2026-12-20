@@ -38,11 +38,11 @@ export default function ChatWidget() {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+    <div className="fixed bottom-[5.25rem] right-4 sm:bottom-[5.75rem] sm:right-6 z-50 flex flex-col items-end">
       {/* Chat Popover Window */}
       {isOpen && (
         <div 
-          className="mb-4 w-[90vw] sm:w-[380px] max-h-[85vh] bg-white rounded-2xl shadow-2xl border border-gold/25 overflow-hidden flex flex-col transition-all duration-300 animate-in fade-in slide-in-from-bottom-5"
+          className="mb-4 w-[calc(100vw-2rem)] sm:w-[380px] max-h-[calc(100dvh-15rem)] sm:max-h-[85vh] bg-white rounded-2xl shadow-2xl border border-gold/25 overflow-hidden flex flex-col transition-all duration-300 animate-in fade-in slide-in-from-bottom-5"
           style={{ boxShadow: "0 20px 40px -10px rgba(13,27,42,0.25)" }}
         >
           {/* Header */}
@@ -85,7 +85,7 @@ export default function ChatWidget() {
           </div>
 
           {/* Body Content */}
-          <div className="p-4 sm:p-5 overflow-y-auto max-h-[calc(85vh-140px)] bg-gradient-to-b from-white to-[#FAF8F5]">
+          <div className="p-4 sm:p-5 flex-1 min-h-0 overflow-y-auto bg-gradient-to-b from-white to-[#FAF8F5]">
             {successMsg ? (
               <div className="py-6 text-center space-y-3">
                 <div className="w-14 h-14 bg-green-50 text-green-500 rounded-full flex items-center justify-center mx-auto border border-green-200 shadow-inner">

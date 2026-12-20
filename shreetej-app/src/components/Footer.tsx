@@ -8,7 +8,7 @@ export default function Footer() {
   const [showMap, setShowMap] = useState<"sangamner" | "pune" | null>(null);
 
   return (
-    <footer className="bg-navy text-white/60 pt-16 sm:pt-20 pb-8 px-4 sm:px-6 lg:px-[8%] relative overflow-hidden">
+    <footer className="bg-navy text-white/60 pt-16 sm:pt-20 pb-36 sm:pb-8 px-4 sm:px-6 lg:px-[8%] relative overflow-hidden">
       {/* Ambient glow */}
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gold/[0.03] rounded-full blur-[120px] pointer-events-none" />
 

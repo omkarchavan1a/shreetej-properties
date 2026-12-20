@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Cormorant_Garamond, Raleway } from "next/font/google";
 import "./globals.css";
 import Preloader from "@/components/Preloader";
 import CustomCursor from "@/components/CustomCursor";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 
 
 const playfair = Playfair_Display({
@@ -22,6 +23,14 @@ const raleway = Raleway({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
 });
+
+// Explicit mobile viewport: full width, no auto-zoom, respect notched screens
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#0d1b2a",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://shreetejproperties.com"),
@@ -82,6 +91,7 @@ export default function RootLayout({
         <Preloader />
         <CustomCursor />
         {children}
+        <WhatsAppFloat />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}

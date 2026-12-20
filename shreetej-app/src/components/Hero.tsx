@@ -119,7 +119,7 @@ export default function Hero() {
 
         {/* Heading — perspective container for 3D text reveal */}
         <div className="perspective-1000">
-          <h1 ref={headingRef} className="font-serif text-[clamp(2.5rem,6vw,5.5rem)] leading-[1.05] text-white font-black mb-7">
+          <h1 ref={headingRef} className="font-serif text-[clamp(2rem,10vw,5.5rem)] leading-[1.08] sm:leading-[1.05] text-white font-black mb-7">
             <span className="hero-line block overflow-hidden">
               <span className="inline-block">Your <em className="text-gold-light not-italic italic">Dream Property.</em></span>
             </span>
@@ -136,23 +136,23 @@ export default function Hero() {
         </p>
 
         {/* Actions */}
-        <div ref={actionsRef} className="flex flex-wrap gap-3 sm:gap-4">
+        <div ref={actionsRef} className="flex flex-col min-[430px]:flex-row min-[430px]:flex-wrap gap-3 sm:gap-4">
           <Link
             href="#contact"
-            className="btn-ripple bg-gradient-to-br from-gold to-gold-light text-navy font-bold text-[12px] sm:text-[13px] tracking-[1.2px] sm:tracking-[1.5px] uppercase px-5 sm:px-9 py-3.5 sm:py-4 rounded-xl hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(201,148,58,0.4)] transition-all duration-300"
+            className="btn-ripple inline-flex items-center justify-center text-center w-full min-[430px]:w-auto bg-gradient-to-br from-gold to-gold-light text-navy font-bold text-[12px] sm:text-[13px] tracking-[1.2px] sm:tracking-[1.5px] uppercase px-5 sm:px-9 py-3.5 sm:py-4 rounded-xl hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(201,148,58,0.4)] transition-all duration-300"
           >
             Get Free Consultation
           </Link>
           <Link
             href="#projects"
-            className="border-2 border-white/30 text-white font-semibold text-[12px] sm:text-[13px] tracking-[1.2px] sm:tracking-[1.5px] uppercase px-5 sm:px-9 py-3.5 sm:py-4 rounded-xl hover:border-gold-light hover:text-gold-light hover:-translate-y-1 transition-all duration-300"
+            className="inline-flex items-center justify-center text-center w-full min-[430px]:w-auto border-2 border-white/30 text-white font-semibold text-[12px] sm:text-[13px] tracking-[1.2px] sm:tracking-[1.5px] uppercase px-5 sm:px-9 py-3.5 sm:py-4 rounded-xl hover:border-gold-light hover:text-gold-light hover:-translate-y-1 transition-all duration-300"
           >
             View Our Projects
           </Link>
         </div>
 
         {/* Stats with counter animation */}
-        <div ref={statsRef} className="mt-12 sm:mt-16 lg:mt-0 lg:absolute lg:bottom-16 lg:right-[8%] grid grid-cols-1 min-[420px]:grid-cols-2 lg:flex gap-3 sm:gap-6 lg:gap-10">
+        <div ref={statsRef} className="mt-12 sm:mt-16 lg:mt-0 lg:absolute lg:bottom-16 lg:right-[8%] grid grid-cols-3 lg:flex gap-2 min-[420px]:gap-3 sm:gap-6 lg:gap-10">
           <StatCard target={1500} suffix="+" label="Transactions" />
           <StatCard target={55} suffix="+" label="Projects" />
           <StatCard target={16} suffix="+" label="Years" />
@@ -164,11 +164,11 @@ export default function Hero() {
 
 function StatCard({ target, suffix, label }: { target: number; suffix: string; label: string }) {
   return (
-    <div className="text-center flex-1 min-w-[120px] sm:min-w-[150px] px-4 py-5 sm:px-6 sm:py-5 lg:px-8 lg:py-6 bg-white/5 backdrop-blur-md border border-gold/20 rounded-2xl hover:bg-white/10 hover:border-gold/40 transition-all duration-500 group">
-      <div className="font-serif text-[2rem] lg:text-[2.5rem] font-bold text-gold-light leading-none">
+    <div className="text-center flex-1 min-w-0 px-2 py-4 min-[420px]:px-4 sm:px-6 sm:py-5 lg:px-8 lg:py-6 bg-white/5 backdrop-blur-md border border-gold/20 rounded-2xl hover:bg-white/10 hover:border-gold/40 transition-all duration-500 group">
+      <div className="font-serif text-[1.4rem] min-[420px]:text-[2rem] lg:text-[2.5rem] font-bold text-gold-light leading-none">
         <CounterAnimation target={target} suffix={suffix} />
       </div>
-      <div className="text-[10px] lg:text-[11px] tracking-[2px] uppercase text-white/50 mt-1.5 font-semibold group-hover:text-white/70 transition-colors">
+      <div className="text-[8px] min-[420px]:text-[10px] lg:text-[11px] tracking-[1px] min-[420px]:tracking-[2px] uppercase text-white/50 mt-1.5 font-semibold group-hover:text-white/70 transition-colors">
         {label}
       </div>
     </div>
