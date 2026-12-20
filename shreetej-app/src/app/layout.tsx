@@ -4,6 +4,7 @@ import "./globals.css";
 import Preloader from "@/components/Preloader";
 import CustomCursor from "@/components/CustomCursor";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import ChatWidget from "@/components/ChatWidget";
 
 
 const playfair = Playfair_Display({
@@ -91,6 +92,8 @@ export default function RootLayout({
         <Preloader />
         <CustomCursor />
         {children}
+        {/* Stacked bottom-right: gold Chat button above WhatsApp button */}
+        <ChatWidget />
         <WhatsAppFloat />
         <script
           type="application/ld+json"

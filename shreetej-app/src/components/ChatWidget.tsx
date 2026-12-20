@@ -1,9 +1,11 @@
 "use client";
 
 import { useState, useTransition, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { MessageSquare, X, Send, CheckCircle2, Phone, Mail, Building2, Sparkles } from "lucide-react";
 
 export default function ChatWidget() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
@@ -36,6 +38,9 @@ export default function ChatWidget() {
       }
     });
   };
+
+  // Hidden on admin pages; everywhere else it sits directly above the WhatsApp button
+  if (pathname?.startsWith("/admin")) return null;
 
   return (
     <div className="fixed bottom-[5.25rem] right-4 sm:bottom-[5.75rem] sm:right-6 z-50 flex flex-col items-end">
@@ -219,9 +224,7 @@ export default function ChatWidget() {
         aria-label="Open Chat with Us"
         className="relative group flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-br from-gold to-[#B37F2E] text-navy shadow-[0_10px_25px_rgba(201,148,58,0.45)] hover:shadow-[0_15px_30px_rgba(201,148,58,0.6)] hover:scale-105 active:scale-95 transition-all duration-300 border-2 border-white/60"
       >
-        {/* Glow & Ping animation rings */}
-        <span className="absolute -inset-1 rounded-full bg-gold/40 animate-ping opacity-60 pointer-events-none" />
-        
+
         {isOpen ? (
           <X className="w-6 h-6 text-navy transition-transform duration-300 group-hover:rotate-90" />
         ) : (

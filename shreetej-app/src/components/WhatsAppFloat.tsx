@@ -49,9 +49,9 @@ export default function WhatsAppFloat() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat with Shreetej Properties on WhatsApp"
-          className="flex items-center gap-1.5 bg-white text-slate-800 text-sm sm:text-[15px] font-medium pl-3 pr-4 py-2.5 rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.25)] border border-black/5 whitespace-nowrap hover:shadow-[0_14px_36px_rgba(0,0,0,0.3)] transition-shadow"
+          className="flex items-center gap-2 bg-white text-slate-800 text-[15px] sm:text-base font-medium pl-3.5 pr-5 py-3 rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.25)] border border-black/5 whitespace-nowrap hover:shadow-[0_14px_36px_rgba(0,0,0,0.3)] transition-shadow"
         >
-          <span aria-hidden="true" className="text-lg leading-none">
+          <span aria-hidden="true" className="text-xl leading-none">
             🙋‍♀️
           </span>
           We are Online!
@@ -60,9 +60,9 @@ export default function WhatsAppFloat() {
           type="button"
           onClick={dismiss}
           aria-label="Dismiss WhatsApp message"
-          className="absolute -top-2.5 -left-2.5 w-6 h-6 rounded-full bg-red-600 text-white flex items-center justify-center shadow-md hover:bg-red-500 active:scale-95 transition"
+          className="absolute -top-3 -left-3 w-7 h-7 rounded-full bg-red-600 text-white flex items-center justify-center shadow-md hover:bg-red-500 active:scale-95 transition"
         >
-          <X className="w-3.5 h-3.5" strokeWidth={3} />
+          <X className="w-4 h-4" strokeWidth={3} />
         </button>
       </div>
 
