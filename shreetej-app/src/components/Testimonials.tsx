@@ -56,9 +56,9 @@ export default function Testimonials() {
                   src={t.image}
                   alt=""
                   aria-hidden="true"
-                  className="absolute inset-0 w-full h-full object-cover object-top opacity-50 blur-[4px] scale-110 pointer-events-none"
+                  className="absolute inset-0 w-full h-full object-cover object-top opacity-70 blur-[3px] scale-110 pointer-events-none"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-navy/60 via-navy/75 to-navy/90 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-b from-navy/45 via-navy/60 to-navy/80 pointer-events-none" />
 
                 {/* Top glow line */}
                 <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -71,7 +71,7 @@ export default function Testimonials() {
                   ★★★★★
                 </div>
                 
-                <p className="relative z-10 font-serif text-[1.1rem] text-white/85 leading-[1.8] italic mb-8">
+                <p className="relative z-10 font-serif text-[1.1rem] text-white/90 leading-[1.8] italic mb-8 [text-shadow:0_1px_10px_rgba(0,0,0,0.55)]">
                   &quot;{t.text}&quot;
                 </p>
                 
