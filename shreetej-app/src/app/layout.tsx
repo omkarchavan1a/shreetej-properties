@@ -92,7 +92,7 @@ export default function RootLayout({
         <Preloader />
         <CustomCursor />
         {children}
-        {/* Stacked bottom-right: gold Chat button above WhatsApp button */}
+        {/* Stacked bottom-right: WhatsApp bubble above gold Chat & Connect button */}
         <ChatWidget />
         <WhatsAppFloat />
         <script

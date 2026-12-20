@@ -35,7 +35,7 @@ export default function WhatsAppFloat() {
   };
 
   return (
-    <div className="fixed z-50 bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] sm:bottom-6 sm:right-6 flex items-center gap-2.5">
+    <div className="fixed z-50 bottom-[calc(5.25rem_+_env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] sm:bottom-[5.75rem] sm:right-6 flex items-center gap-2.5">
       {/* "We are Online!" bubble - click opens WhatsApp chat, X dismisses it */}
       <div
         className={`relative transition-all duration-500 ${

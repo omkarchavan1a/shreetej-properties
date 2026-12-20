@@ -39,15 +39,15 @@ export default function ChatWidget() {
     });
   };
 
-  // Hidden on admin pages; everywhere else it sits directly above the WhatsApp button
+  // Hidden on admin pages; the WhatsApp bubble sits directly above this button
   if (pathname?.startsWith("/admin")) return null;
 
   return (
-    <div className="fixed bottom-[5.25rem] right-4 sm:bottom-[5.75rem] sm:right-6 z-50 flex flex-col items-end">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[60] flex flex-col items-end">
       {/* Chat Popover Window */}
       {isOpen && (
         <div 
-          className="mb-4 w-[calc(100vw-2rem)] sm:w-[380px] max-h-[calc(100dvh-15rem)] sm:max-h-[85vh] bg-white rounded-2xl shadow-2xl border border-gold/25 overflow-hidden flex flex-col transition-all duration-300 animate-in fade-in slide-in-from-bottom-5"
+          className="mb-4 w-[calc(100vw_-_2rem)] sm:w-[380px] max-h-[calc(100dvh_-_11rem)] sm:max-h-[85vh] bg-white rounded-2xl shadow-2xl border border-gold/25 overflow-hidden flex flex-col transition-all duration-300 animate-in fade-in slide-in-from-bottom-5"
           style={{ boxShadow: "0 20px 40px -10px rgba(13,27,42,0.25)" }}
         >
           {/* Header */}
