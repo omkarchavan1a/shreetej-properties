@@ -79,6 +79,54 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Visionaries Behind Our Journey — leadership team */}
+      <section id="visionaries" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-[8%] scroll-mt-20">
+        <div className="max-w-[1200px] mx-auto">
+          <div className="text-center mb-12 sm:mb-16">
+            <div className="inline-flex items-center justify-center space-x-3 text-[11px] tracking-[3px] uppercase text-gold font-bold mb-4">
+              <div className="h-px bg-gold/40 w-12" />
+              <span>Our Leaders</span>
+              <div className="h-px bg-gold/40 w-12" />
+            </div>
+            <h2 className="font-serif text-4xl text-navy font-bold mb-5">
+              Visionaries Behind <span className="text-gold italic not-italic">Our Journey</span>
+            </h2>
+            <p className="text-text-mid text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+              Meet the leaders whose vision, experience and dedication continue to shape our journey and build a stronger future.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {[
+              { name: "Swati S. Raut", title: "Managing Director", src: "/assets/shreetej/about/leaders/swati-s-raut.jpg", pos: "50% 15%" },
+              { name: "Sunil S. Narwade", title: "Associate Partner", src: "/assets/shreetej/about/leaders/sunil-s-narwade.jpg", pos: "50% 20%" },
+              { name: "Avinash S. Bamhane", title: "Executive Director", src: "/assets/shreetej/about/leaders/avinash-s-bamhane.jpg", pos: "50% 10%" },
+              { name: "Arun D. Gopale", title: "Whole Time Director", src: "/assets/shreetej/about/leaders/arun-d-gopale.jpg", pos: "38% 12%" },
+              { name: "Sanket B. Raut", title: "Project Director", src: "/assets/shreetej/about/leaders/sanket-b-raut.jpg", pos: "53% 10%" },
+              { name: "Kamlesh P. Bhusal", title: "Head of Operations", src: "/assets/shreetej/about/leaders/kamlesh-p-bhusal.jpg", pos: "50% 10%" },
+            ].map((leader) => (
+              <div
+                key={leader.name}
+                className="bg-white border border-gold/20 rounded-[1.25rem] shadow-[0_10px_35px_rgba(13,27,42,0.06)] hover:shadow-[0_20px_50px_rgba(13,27,42,0.12)] hover:border-gold/40 hover:-translate-y-1 transition-all duration-500 px-6 pt-8 pb-7 text-center"
+              >
+                <div className="mx-auto w-[200px] sm:w-[215px] aspect-[3/4] rounded-[50%] overflow-hidden ring-1 ring-gold/40 bg-cream shadow-inner">
+                  <img
+                    src={leader.src}
+                    alt={`${leader.name} — ${leader.title}`}
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                    style={{ objectPosition: leader.pos }}
+                  />
+                </div>
+                <h3 className="mt-6 font-sans font-semibold text-[17px] text-text-dark tracking-wide">{leader.name}</h3>
+                <p className="mt-1 text-sm text-text-mid/80">{leader.title}</p>
+                <div className="mt-7 h-px bg-gold/40 w-4/5 mx-auto" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Tie-Ups / Partnerships */}
       <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-[8%] bg-navy relative overflow-hidden">
         <div className="max-w-[1200px] mx-auto text-center relative z-10">
