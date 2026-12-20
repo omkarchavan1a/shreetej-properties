@@ -49,24 +49,33 @@ export default function Testimonials() {
           {testimonials.map((t, i) => (
             <ScrollReveal key={i} direction="up" delay={i * 150} duration={800}>
               <div 
-                className="bg-white/5 border border-gold/15 rounded-2xl p-10 backdrop-blur-sm relative transition-all duration-500 hover:-translate-y-3 hover:bg-white/10 hover:border-gold/30 hover:shadow-[0_20px_60px_rgba(0,0,0,0.3)] group h-full"
+                className="bg-white/5 border border-gold/15 rounded-2xl p-10 backdrop-blur-sm relative overflow-hidden transition-all duration-500 hover:-translate-y-3 hover:bg-white/10 hover:border-gold/30 hover:shadow-[0_20px_60px_rgba(0,0,0,0.3)] group h-full"
               >
+                {/* Blurred photo background of this reviewer */}
+                <img
+                  src={t.image}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 w-full h-full object-cover object-top opacity-50 blur-[4px] scale-110 pointer-events-none"
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-navy/60 via-navy/75 to-navy/90 pointer-events-none" />
+
                 {/* Top glow line */}
                 <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 
                 {/* Star rating with sparkle */}
                 <div 
-                  className="text-gold text-sm tracking-[3px] mb-6"
+                  className="relative z-10 text-gold text-sm tracking-[3px] mb-6"
                   style={{ animation: `sparkle 3s ${i * 0.5}s infinite` }}
                 >
                   ★★★★★
                 </div>
                 
-                <p className="font-serif text-[1.1rem] text-white/85 leading-[1.8] italic mb-8">
+                <p className="relative z-10 font-serif text-[1.1rem] text-white/85 leading-[1.8] italic mb-8">
                   &quot;{t.text}&quot;
                 </p>
                 
-                <div className="flex items-center gap-4">
+                <div className="relative z-10 flex items-center gap-4">
                   <img
                     src={t.image}
                     alt={t.author}
