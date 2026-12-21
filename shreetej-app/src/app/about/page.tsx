@@ -98,12 +98,14 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {[
-              { name: "Swati S. Raut", title: "Managing Director", src: "/assets/shreetej/about/leaders/swati-s-raut.jpg", pos: "50% 15%" },
-              { name: "Sunil S. Narwade", title: "Associate Partner", src: "/assets/shreetej/about/leaders/sunil-s-narwade.jpg", pos: "50% 20%" },
-              { name: "Avinash S. Bamhane", title: "Executive Director", src: "/assets/shreetej/about/leaders/avinash-s-bamhane.jpg", pos: "50% 10%" },
-              { name: "Arun D. Gopale", title: "Whole Time Director", src: "/assets/shreetej/about/leaders/arun-d-gopale.jpg", pos: "38% 12%" },
-              { name: "Sanket B. Raut", title: "Project Director", src: "/assets/shreetej/about/leaders/sanket-b-raut.jpg", pos: "53% 10%" },
-              { name: "Kamlesh P. Bhusal", title: "Head of Operations", src: "/assets/shreetej/about/leaders/kamlesh-p-bhusal.jpg", pos: "50% 10%" },
+              // Photo order unchanged; full names/titles applied in the given 1–6 order.
+              // Last 3 photos are zoomed in (scale 1.45 anchored at the top-centre of the face, so heads are not pushed out of the oval).
+              { name: "Swati S. Raut", title: "Managing Director", src: "/assets/shreetej/about/leaders/swati-s-raut.jpg", pos: "50% 15%", zoom: 1, origin: "50% 15%" },
+              { name: "Anil N. Wargude", title: "Senior Advisor", src: "/assets/shreetej/about/leaders/sunil-s-narwade.jpg", pos: "50% 20%", zoom: 1, origin: "50% 20%" },
+              { name: "Sunil S. Narwade", title: "Associate Partner", src: "/assets/shreetej/about/leaders/avinash-s-bamhane.jpg", pos: "50% 10%", zoom: 1, origin: "50% 10%" },
+              { name: "Avinash S. Bamhane", title: "Executive Director", src: "/assets/shreetej/about/leaders/arun-d-gopale.jpg", pos: "38% 12%", zoom: 1.45, origin: "44% 0%" },
+              { name: "Arun D. Gopale", title: "Whole Time Director", src: "/assets/shreetej/about/leaders/sanket-b-raut.jpg", pos: "53% 10%", zoom: 1.45, origin: "47% 0%" },
+              { name: "Sanket B. Raut", title: "Project Director", src: "/assets/shreetej/about/leaders/kamlesh-p-bhusal.jpg", pos: "50% 10%", zoom: 1.45, origin: "50% 0%" },
             ].map((leader) => (
               <div
                 key={leader.name}
@@ -115,7 +117,7 @@ export default function AboutPage() {
                     alt={`${leader.name} — ${leader.title}`}
                     loading="lazy"
                     className="w-full h-full object-cover"
-                    style={{ objectPosition: leader.pos }}
+                    style={{ objectPosition: leader.pos, transform: `scale(${leader.zoom})`, transformOrigin: leader.origin }}
                   />
                 </div>
                 <h3 className="mt-6 font-sans font-semibold text-[17px] text-text-dark tracking-wide">{leader.name}</h3>
